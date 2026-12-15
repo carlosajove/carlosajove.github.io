@@ -444,7 +444,9 @@ html:not(.js) .top-btn, html:not(.js) .hero-caption, html:not(.js) .caret { disp
 :root[data-theme="day"] .work-play, :root[data-theme="day"] .work-rec, :root[data-theme="day"] .work-toggle { color: #e3e8ec; border-color: rgba(227, 232, 236, .4); }
 
 /* The theme switch is a single glyph. */
-.top-theme { font-size: 14px; line-height: 1; padding: 4px 8px; letter-spacing: 0; }
+.top-theme { display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; padding: 0; flex: none; position: relative; }
+.top-theme::after { content: ""; position: absolute; inset: -11px; }   /* a larger area to tap than the box shows */
+.top-theme svg { display: block; }
 
 /* ───────────── Brief: the same content as one plain column of text ───────────── */
 :root[data-brief] .status, :root[data-brief] .crt, :root[data-brief] .hero-field, :root[data-brief] .prompt,

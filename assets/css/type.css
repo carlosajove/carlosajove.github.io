@@ -17,7 +17,6 @@
 :root[data-font]:not([data-brief]) .work-body :is(.work-links, .work-cite) { font-size: calc(12.5px * var(--k)); }
 :root[data-font]:not([data-brief]) .prose p:first-child { font-size: clamp(calc(17px * var(--k)), calc(1.7vw * var(--k)), calc(21px * var(--k))); font-weight: var(--pw); letter-spacing: 0; }
 :root[data-font]:not([data-brief]) .prose p { max-width: 36em; }
-:root[data-font]:not([data-brief]) .top .top-theme { font-size: 14px; letter-spacing: 0; }
 :root[data-font]:not([data-brief]) :is(h1, .sec h2, .contact-mail a) { text-shadow: none; }
 
 :root[data-font="atelier"] { --head: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --body: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --label: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --title: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --k: 1.11; --lh: 1.65; --ls: 10.5px; --lt: .2em; --lw: 500; --tk: 1.06; --tw: 600; --tt: 0; --pw: 400; }
