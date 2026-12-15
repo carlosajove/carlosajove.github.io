@@ -1,0 +1,50 @@
+/* Type. The full site (:root[data-font="atelier"]) is set in Avenir Next: ultra-light wide capitals for titles,
+   regular for text, small tracked capitals for labels. The front page (:root[data-brief]) keeps the monospace text
+   under the same thin capitals for the name. Avenir Next ships with macOS and iOS; other systems fall back to Helvetica or Arial. */
+:root[data-font]:not([data-brief]) { --code: "JetBrains Mono", ui-monospace, Menlo, monospace; --bw: 400; }
+:root[data-font]:not([data-brief]) body { font-family: var(--body); font-size: calc(14px * var(--k)); line-height: var(--lh); font-weight: var(--bw); }
+:root[data-font]:not([data-brief]) :is(h1, .sec h2, .contact-mail a, .route-city, .top-name) { font-family: var(--head); }
+:root[data-font]:not([data-brief]) :is(.top, .status, .fig-caption, .sec-num, .theme-tag, .kv dt, .tl-when, .tl-where, .pub-year, .pub-links, .cmds, .role, .route-coord, .sub-head, .foot, .copy-btn, .work-tags, .work-meta, .top-btn, .work-play, .work-rec, .fig-switch button, .ask-picks) { font-family: var(--label); font-size: var(--ls); letter-spacing: var(--lt); font-weight: var(--lw); }
+:root[data-font]:not([data-brief]) :is(.prompt, .sec-file, .ask, .ask input, code, kbd) { font-family: var(--code); font-weight: 400; }
+:root[data-font]:not([data-brief]) :is(.theme h3, .work-body h3) { font-family: var(--title); font-weight: var(--tw); letter-spacing: var(--tt); font-size: calc(17px * var(--tk)); }
+:root[data-font]:not([data-brief]) :is(.pub h3, .pub h4) { font-family: var(--title); font-weight: var(--tw); letter-spacing: var(--tt); font-size: calc(15px * var(--tk)); max-width: 34em; }
+:root[data-font]:not([data-brief]) .pubs-minor .pub h4 { font-size: calc(13.5px * var(--tk)); }
+:root[data-font]:not([data-brief]) .tl-what h3 { font-family: var(--title); font-weight: var(--tw); letter-spacing: var(--tt); font-size: calc(13.5px * var(--tk)); }
+:root[data-font]:not([data-brief]) :is(.kv dd, .theme p, .work-body p, .pub-authors, .pub-venue, .pubs-more, .pub-media p) { font-size: calc(13px * var(--k)); }
+:root[data-font]:not([data-brief]) :is(.tl-what p, .work-cite, .work-links) { font-size: calc(12.5px * var(--k)); }
+:root[data-font]:not([data-brief]) .work-body .work-meta, :root[data-font]:not([data-brief]) .theme .theme-tag { font-size: var(--ls); }
+:root[data-font]:not([data-brief]) .work-body .work-credit { font-size: calc(11.5px * var(--k)); }
+:root[data-font]:not([data-brief]) .work-body :is(.work-links, .work-cite) { font-size: calc(12.5px * var(--k)); }
+:root[data-font]:not([data-brief]) .prose p:first-child { font-size: clamp(calc(17px * var(--k)), calc(1.7vw * var(--k)), calc(21px * var(--k))); font-weight: var(--pw); letter-spacing: 0; }
+:root[data-font]:not([data-brief]) .prose p { max-width: 36em; }
+:root[data-font]:not([data-brief]) .top .top-theme { font-size: 14px; letter-spacing: 0; }
+:root[data-font]:not([data-brief]) :is(h1, .sec h2, .contact-mail a) { text-shadow: none; }
+
+:root[data-font="atelier"] { --head: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --body: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --label: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --title: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; --k: 1.11; --lh: 1.65; --ls: 10.5px; --lt: .2em; --lw: 500; --tk: 1.06; --tw: 600; --tt: 0; --pw: 400; }
+:root[data-font="atelier"]:not([data-brief]) h1 { font-weight: 200; text-transform: uppercase; letter-spacing: .22em; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.34; }
+:root[data-font="atelier"]:not([data-brief]) .sec h2 { font-weight: 200; text-transform: uppercase; letter-spacing: .28em; font-size: clamp(22px, 2.6vw, 32px); }
+:root[data-font="atelier"]:not([data-brief]) .contact-mail a { font-weight: 200; letter-spacing: .14em; font-size: clamp(18px, 3.2vw, 40px); }
+:root[data-font="atelier"]:not([data-brief]) .top-name { font-weight: 500; text-transform: uppercase; letter-spacing: .3em; font-size: 10.5px; }
+:root[data-font="atelier"]:not([data-brief]) .route-city { font-weight: 300; letter-spacing: .2em; font-size: 16px; }
+
+/* Front page: the name in the same thin capitals. */
+:root[data-btype="mixed"][data-brief] h1 { font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; font-weight: 200; letter-spacing: .22em; font-size: 26px; line-height: 1.3; }
+:root[data-btype="mixed"][data-brief] .top-name { font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif; font-weight: 500; letter-spacing: .3em; font-size: 10.5px; }
+
+/* Front page: the band under the introduction that leads to the full site, a torus beside the sections (assets/js/entry.js). */
+.entry-fig { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-3); text-decoration: none; }
+.entry-fig canvas { display: block; }
+.entry-fig:hover { color: var(--accent); }
+@media (max-width: 640px) { .entry-fig { margin-bottom: 10px; align-items: flex-start; } }
+.entry-band { max-width: 760px; margin: 22px auto 0; padding: 10px var(--gutter); display: flex; align-items: center; gap: 26px; position: relative; }
+.entry-band::before, .entry-band::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--rule); }
+.entry-band::before { top: 0; } .entry-band::after { bottom: 0; }
+.entry-band a { text-decoration: none; }
+.entry-band-text, .entry-band-text p { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.entry-band-title { color: var(--ink); display: inline-block; margin-bottom: 12px; }
+.entry-band-title i { font-style: normal; display: inline-block; transition: transform .2s; }
+.entry-band-title:hover i { transform: translateX(4px); }
+.entry-band-text p { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; }
+.entry-band-text p a { color: var(--ink-3); }
+.entry-band a:hover { color: var(--accent); }
+.entry-band-title:last-child { margin-bottom: 0; }

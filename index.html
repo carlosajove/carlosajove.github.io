@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carlos Arribalzaga Jové</title>
+  <meta name="description" content="Carlos Arribalzaga Jové is a PhD student in robotics at KTH Royal Institute of Technology, working on geometry for robot learning with Noémie Jaquier.">
+  <meta name="author" content="Carlos Arribalzaga Jové">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carlos Arribalzaga Jové">
+  <meta property="og:description" content="PhD student in robotics at KTH. Geometry for robot learning.">
+  <meta property="og:url" content="https://carlosajove.github.io/">
+  <meta property="og:image" content="https://carlosajove.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Carlos Arribalzaga Jové, PhD student in robotics at KTH, beside a robot arm and the torus of its poses">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050607">
+  <link rel="icon" href="data:,">   <!-- no icon: the tab shows only the name -->
+  <link rel="preload" href="assets/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Before first paint: mark that scripts run, and restore the screen-effect choice.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var crt = null;
+      try { crt = localStorage.getItem('crt'); } catch (e) {}
+      root.dataset.crt = crt === 'off' ? 'off' : 'on';
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      root.dataset.theme = theme === 'day' ? 'day' : 'night';
+      // The plain address is the front page: plain text, with a band that leads to the full site (assets/js/entry.js).
+      // ?site in the address opens the full site; there the name in the top bar leads back.
+      var q = new URLSearchParams(location.search);
+      if (q.has('site')) root.dataset.font = 'atelier';   // the full site's type: Avenir Next (assets/css/type.css)
+      else { root.dataset.brief = ''; root.dataset.btype = 'mixed'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css?v=1215r">
+  <link rel="stylesheet" href="assets/css/type.css?v=1215r">
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header class="top" id="top-bar">
+    <a class="top-name" href="#top">Carlos Arribalzaga Jové</a>
+    <a class="top-link" href="mailto:carlosaj@kth.se">Contact</a>
+    <button class="top-btn top-theme" id="theme-toggle" type="button" aria-label="Switch between the night and day themes" title="Night / day">◐</button>
+  </header>
+
+  <!-- Status bar: section tabs and Stockholm local time -->
+  <nav class="status" id="status" aria-label="Sections">
+    <ol class="status-tabs">
+      <li><a href="#top" data-sec="top" aria-keyshortcuts="0"><b aria-hidden="true">0</b>home</a></li>
+      <li><a href="#about" data-sec="about" aria-keyshortcuts="1"><b aria-hidden="true">1</b>about</a></li>
+      <li><a href="#publications" data-sec="publications" aria-keyshortcuts="2"><b aria-hidden="true">2</b>research</a></li>
+      <li><a href="#work" data-sec="work" aria-keyshortcuts="3"><b aria-hidden="true">3</b>projects</a></li>
+      <li><a href="#experience" data-sec="experience" aria-keyshortcuts="4"><b aria-hidden="true">4</b>experience</a></li>
+      <li><a href="#contact" data-sec="contact" aria-keyshortcuts="5"><b aria-hidden="true">5</b>contact</a></li>
+    </ol>
+    <span class="status-count" id="status-count" aria-hidden="true"></span><span class="status-line" aria-hidden="true"><i id="status-progress"></i></span>
+  </nav>
+
+  <main id="top" tabindex="-1">
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" aria-label="Introduction">
+      <canvas class="hero-field" id="field" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <div class="hero-id">
+        <p class="prompt" aria-hidden="true"><span class="prompt-host">carlos@kth</span>:<span class="prompt-path">~</span>$ <span id="typed" data-text="whoami">whoami</span><span class="caret"></span></p>
+        <h1>Carlos <br>Arribalzaga Jové</h1>
+        <p class="role"><span>PhD student</span> <i>/</i> <span>Geometric robot learning</span> <i>/</i> <span>KTH Stockholm</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── About ───────────── -->
+    <section class="sec" id="about">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>About</h2>
+      </header>
+      <div class="sec-body about">
+        <div class="prose">
+          <p>I work on geometry for robot learning, and on how physics can help robots learn more efficiently and act more safely.</p>
+          <p>I'm a PhD student in the <a target="_blank" rel="noopener" href="https://njaquier.ch/?page_id=11">Geometric Robot Learning (GeoRob) Lab</a> at KTH Royal Institute of Technology in Stockholm, supervised by <a target="_blank" rel="noopener" href="https://njaquier.ch">Noémie Jaquier</a>, as part of <a target="_blank" rel="noopener" href="https://www.speech.kth.se/saint/">SAInt</a>, a project on humanoid robots that help older adults and people with disabilities live independently at home.</p>
+          <p>Before that, I studied Mathematics and Engineering Physics at <a target="_blank" rel="noopener" href="https://cfis.upc.edu/en">CFIS</a>, UPC's centre for interdisciplinary double degrees in Barcelona. I wrote my thesis at the <a target="_blank" rel="noopener" href="https://sites.utexas.edu/hcrl/">Human Centered Robotics Lab</a> at UT Austin with <a target="_blank" rel="noopener" href="https://ae.utexas.edu/person/luis-sentis/">Luis Sentis</a>, on combining reinforcement learning with model predictive control for humanoid walking.</p>
+          <p>I then spent two years in industry, first at <a target="_blank" rel="noopener" href="https://www.bcg.com/x/">Boston Consulting Group</a> and most recently at <a target="_blank" rel="noopener" href="https://axiomatic.ai/">Axiomatic AI</a>, where I worked on agents for scientific reasoning.</p>
+        </div>
+        <dl class="kv">
+          <div><dt>Lab</dt><dd><a target="_blank" rel="noopener" href="https://njaquier.ch/?page_id=11">GeoRob Lab</a>, Division of Robotics, Perception and Learning</dd></div>
+          <div><dt>Supervisor</dt><dd>Noémie Jaquier</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────── Publications ─────────────
+         To add a paper: copy one <li class="pub"> block, paste it at the top
+         of the list, and edit the text and links. -->
+    <section class="sec" id="publications">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Research</h2>
+      </header>
+      <div class="sec-body">
+        <ol class="pubs">
+          <li class="pub" id="pub-humanoids24">
+            <span class="pub-year">2024</span>
+            <div class="pub-main">
+              <h3>RL-augmented MPC Framework for Agile and Robust Bipedal Footstep Locomotion Planning and Control</h3>
+              <p class="pub-authors">S. H. Bang*, <b>C. Arribalzaga Jové*</b>, L. Sentis <span class="pub-note">* equal contribution</span></p>
+              <p class="pub-venue">IEEE-RAS International Conference on Humanoid Robots (Humanoids), 2024</p>
+            </div>
+            <ul class="pub-links">
+              <li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2407.17683">arXiv</a></li>
+              <li><a target="_blank" rel="noopener" href="https://github.com/carlosajove/rl-rpc">Code</a></li>
+            </ul>
+            <div class="pub-media">
+              <div class="work-media">
+                <video id="draco-video" src="assets/media/draco3-rl-mpc.mp4?v=7" poster="assets/media/draco3-rl-mpc.jpg" muted loop playsinline preload="none" aria-label="Simulation of the DRACO 3 humanoid keeping its balance while being pushed"></video>
+                <button type="button" class="work-play work-toggle" id="draco-toggle" aria-label="Pause video">❚❚</button>
+              </div>
+              <p>A footstep MPC plans with a simplified pendulum model, which fails when the robot is pushed or the ground tilts. I trained a reinforcement-learning policy that corrects the planned footsteps online, making the DRACO 3 humanoid walk faster, turn more reliably and recover from pushes and slopes in simulation. The clip shows three push recoveries: 800&nbsp;N from behind, 350&nbsp;N from the side and 160&nbsp;N from behind.</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub-year">2026</span>
+            <div class="pub-main">
+              <h3>Skill-Synthesizer: Query-Aware Skill Synthesis for Scientific Reasoning</h3>
+              <p class="pub-authors">J. McCarran, R. Singh, <b>C. Arribalzaga Jové</b>, K. Ahmed, M. Del Tredici</p>
+              <p class="pub-venue">3rd AI for Math Workshop, ICML 2026</p>
+            </div>
+            <ul class="pub-links">
+              <li><a target="_blank" rel="noopener" href="https://icml.cc/virtual/2026/82515">ICML page</a></li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3 class="sub-head">Thesis</h3>
+        <ol class="pubs pubs-minor">
+          <li class="pub">
+            <span class="pub-year">2024</span>
+            <div class="pub-main">
+              <h4>Robust Bipedal Locomotion through an MPC-based Residual Learning Framework</h4>
+              <p class="pub-authors"><b>C. Arribalzaga Jové</b></p>
+              <p class="pub-venue">Bachelor's thesis, UPC and the University of Texas at Austin, supervised by <a target="_blank" rel="noopener" href="https://ae.utexas.edu/person/luis-sentis/">Luis Sentis</a> and <a target="_blank" rel="noopener" href="https://www.iri.upc.edu/people/torras/">Carme Torras</a></p>
+            </div>
+            <ul class="pub-links">
+              <li><a target="_blank" rel="noopener" href="https://hdl.handle.net/2117/411414">UPCommons</a></li>
+            </ul>
+          </li>
+        </ol>
+        <p class="pubs-more">The full list is on <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=TJzxms0AAAAJ">Google Scholar</a>.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── Work ───────────── -->
+    <section class="sec" id="work">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Projects</h2>
+      </header>
+      <div class="sec-body">
+        <ul class="work">
+          <li class="work-item">
+            <button type="button" class="work-media" data-youtube="mk9U0lRWr-0" data-title="BCN eMotorsport: how the autonomous pipeline of a Formula Student car works" aria-label="Play video: how the autonomous pipeline of the CAT15x racing car works (YouTube)">
+              <img src="assets/media/cat15x-poster.jpg" alt="Driverless racing car telemetry: lidar view, planned path between cones, onboard camera and speed plots" width="1280" height="720" loading="lazy">
+              <span class="work-play" aria-hidden="true">▶</span>
+            </button>
+            <div class="work-body">
+              <p class="work-meta"><b>BCN eMotorsport</b><span>2022 – 2023</span></p>
+              <h3>Trajectory planning for a driverless racing car</h3>
+              <p>Vehicle controls engineer at Barcelona's Formula Student team. I worked on real-time trajectory planning for the team's autonomous car, the CAT15x, exploring both geometric and learning-based approaches.</p>
+              <p class="work-credit">Video: BCN eMotorsport</p>
+            </div>
+          </li>
+          <li class="work-item">
+            <div class="work-media">
+              <video src="assets/media/vecpypnc-batch.mp4?v=3" poster="assets/media/vecpypnc-batch.jpg" muted loop playsinline preload="none" aria-label="Eight simulated DRACO 3 humanoids walking and turning in different directions"></video>
+              <button type="button" class="work-play work-toggle" aria-label="Pause video">❚❚</button>
+            </div>
+            <div class="work-body">
+              <p class="work-meta"><b>Open source</b><span>2024</span></p>
+              <h3>VecPyPnC: batched whole-body control</h3>
+              <p>A PyTorch port of the planning and control stack for the DRACO 3 humanoid, with the whole-body controller and the footstep planner batched so that many robots run in parallel for reinforcement learning. Here eight robots follow random speed and turning commands from one batched controller call per step. Built on PyPnC by Junhyeok Ahn.</p>
+              <p class="work-links"><a target="_blank" rel="noopener" href="https://github.com/carlosajove/VecPyPnC">Code</a></p>
+            </div>
+          </li>
+          <li class="work-item">
+            <div class="work-body">
+              <p class="work-meta"><b>IRI · Barcelona</b><span>2024</span></p>
+              <h3>LLMiri: language commands for a Franka arm</h3>
+              <p>A ROS framework that lets a large language model drive the low-level controller of a Franka robot arm from natural-language commands.</p>
+              <p class="work-links"><a target="_blank" rel="noopener" href="https://github.com/carlosajove/LLMiri">Code</a></p>
+            </div>
+          </li>
+          <li class="work-item">
+            <div class="work-body">
+              <p class="work-meta"><b>Open source</b><span>2024</span></p>
+              <h3>Batched ALIP footstep MPC in PyTorch</h3>
+              <p>A differentiable, batched version of the angular-momentum pendulum MPC used for footstep planning, so many plans can be solved in parallel inside a learning loop.</p>
+              <p class="work-links"><a target="_blank" rel="noopener" href="https://github.com/carlosajove/alip-mpc-pytorch">Code</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Experience ───────────── -->
+    <section class="sec" id="experience">
+      <header class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Experience</h2>
+      </header>
+      <div class="sec-body path">
+        <figure class="globe-wrap">
+          <canvas id="globe" role="img" aria-label="Globe with great-circle routes from Barcelona to Austin, back to Barcelona, and on to Stockholm"></canvas>
+        </figure>
+
+        <div class="path-log">
+          <ol class="timeline">
+            <li class="is-now">
+              <span class="tl-when">2026 – now</span>
+              <div class="tl-what">
+                <h3>PhD student, KTH Royal Institute of Technology</h3>
+                <p><a target="_blank" rel="noopener" href="https://njaquier.ch/?page_id=11">GeoRob Lab</a>, Division of Robotics, Perception and Learning. Supervisor: Noémie Jaquier.</p>
+              </div>
+              <span class="tl-where">Stockholm</span>
+            </li>
+            <li>
+              <span class="tl-when">2026</span>
+              <div class="tl-what">
+                <h3><a target="_blank" rel="noopener" href="https://rlsummerschool.com/">Reinforcement Learning Summer School (RLSS 2026)</a></h3>
+                <p>Politecnico di Milano.</p>
+              </div>
+              <span class="tl-where">Milan</span>
+            </li>
+            <li>
+              <span class="tl-when">2025 – 2026</span>
+              <div class="tl-what">
+                <h3>AI Engineer, <a target="_blank" rel="noopener" href="https://axiomatic.ai/">Axiomatic AI</a></h3>
+                <p>AI agents for science and engineering.</p>
+              </div>
+              <span class="tl-where">Barcelona</span>
+            </li>
+            <li>
+              <span class="tl-when">2024 – 2025</span>
+              <div class="tl-what">
+                <h3>Data Science Analyst, <a target="_blank" rel="noopener" href="https://www.bcg.com/x/">Boston Consulting Group</a></h3>
+                <p>Machine learning and optimization for clients in the energy sector.</p>
+              </div>
+              <span class="tl-where">Barcelona</span>
+            </li>
+            <li>
+              <span class="tl-when">2024</span>
+              <div class="tl-what">
+                <h3>Research Intern, <a target="_blank" rel="noopener" href="https://www.iri.upc.edu/">Institut de Robòtica i Informàtica Industrial</a> (CSIC-UPC)</h3>
+                <p>With <a target="_blank" rel="noopener" href="https://www.iri.upc.edu/staff/acolome">Adrià Colomé</a>. Pre-trained language models for robotic manipulation and low-level torque control.</p>
+              </div>
+              <span class="tl-where">Barcelona</span>
+            </li>
+            <li>
+              <span class="tl-when">2023 – 2024</span>
+              <div class="tl-what">
+                <h3>Visiting Researcher, University of Texas at Austin</h3>
+                <p>Human Centered Robotics Lab, with <a target="_blank" rel="noopener" href="https://ae.utexas.edu/person/luis-sentis/">Luis Sentis</a>. Reinforcement learning and MPC for humanoid locomotion.</p>
+              </div>
+              <span class="tl-where">Austin</span>
+            </li>
+            <li>
+              <span class="tl-when">2023</span>
+              <div class="tl-what">
+                <h3>Student volunteer, <a target="_blank" rel="noopener" href="https://ewh.ieee.org/soc/ras/conf/fullysponsored/humanoids/HUMANOIDS2023/2023.ieee-humanoids.org/index.html">IEEE-RAS Humanoids 2023</a></h3>
+              </div>
+              <span class="tl-where">Austin</span>
+            </li>
+            <li>
+              <span class="tl-when">2022 – 2023</span>
+              <div class="tl-what">
+                <h3>Vehicle Controls Engineer, <a target="_blank" rel="noopener" href="https://bcnemotorsport.upc.edu/">BCN eMotorsport</a></h3>
+                <p>Real-time trajectory planning for an autonomous racing car.</p>
+              </div>
+              <span class="tl-where">Barcelona</span>
+            </li>
+            <li>
+              <span class="tl-when">2019 – 2024</span>
+              <div class="tl-what">
+                <h3>BSc Mathematics, CFIS-UPC</h3>
+                <p>Universitat Politècnica de Catalunya.</p>
+              </div>
+              <span class="tl-where">Barcelona</span>
+            </li>
+            <li>
+              <span class="tl-when">2019 – 2024</span>
+              <div class="tl-what">
+                <h3>BSc Engineering Physics, CFIS-UPC</h3>
+                <p>Universitat Politècnica de Catalunya.</p>
+              </div>
+              <span class="tl-where">Barcelona</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="sec sec-contact" id="contact">
+      <header class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Contact</h2>
+      </header>
+      <div class="sec-body">
+        <p class="contact-mail">
+          <a href="mailto:carlosaj@kth.se" id="mail-link">carlosaj@kth.se</a>
+          <button type="button" class="copy-btn" id="copy-mail" data-copy="carlosaj@kth.se">Copy</button><span class="sr" role="status" id="copy-status"></span>
+        </p>
+        <p class="contact-links">
+            <a target="_blank" rel="me noopener" href="https://scholar.google.com/citations?user=TJzxms0AAAAJ">Google Scholar</a>
+            <a target="_blank" rel="me noopener" href="https://github.com/carlosajove">GitHub</a>
+            <a target="_blank" rel="me noopener" href="https://www.linkedin.com/in/carlos-arribalzaga-jove/">LinkedIn</a>
+            <a target="_blank" rel="me noopener" href="https://www.kth.se/profile/carlosaj">KTH profile</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Last updated December 2026</span>
+  </footer>
+
+
+  <div class="crt" aria-hidden="true"></div>
+
+  <script src="assets/js/fig.js?v=1215r"></script>
+  <script src="assets/data/coast.js?v=1215r" defer></script>
+  <script>
+    // Landing figure: the arm with its torus, or the humanoid with the orbital energy of its walk.
+    // The left and right arrow keys (or the switch under the name) change between them.
+    (function () {
+      if ('brief' in document.documentElement.dataset) return;
+      var q = new URLSearchParams(location.search);
+      function load(file) { var el = document.createElement('script'); el.src = 'assets/js/' + file + '.js?v=1216c'; document.body.appendChild(el); }
+      var figs = [['arm', 'hero-link'], ['humanoid', 'hero-geo']], cur = q.get('robot') === 'humanoid' ? 1 : 0;
+      var hero = document.querySelector('.hero'), sw = document.createElement('div'), names = [];
+      sw.className = 'fig-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Robot shown in the figure');
+      function button(text, label, go) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', go); sw.appendChild(b); return b; }
+      function show(i, first) {
+        cur = (i + figs.length) % figs.length;
+        if (!first) { var old = document.getElementById('field'); if (old) old.replaceWith(old.cloneNode(false)); }   // a fresh canvas stops the figure that was running
+        load(figs[cur][1]);
+        names.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === cur)); });
+      }
+      button('\u2190', 'Previous figure', function () { show(cur - 1); });
+      figs.forEach(function (f, k) { names.push(button(f[0], null, function () { if (k !== cur) show(k); })); });
+      button('\u2192', 'Next figure', function () { show(cur + 1); });
+      if (hero) hero.appendChild(sw);
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || window.scrollY > window.innerHeight * 0.6) return;
+        var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|IFRAME|VIDEO|AUDIO)$/.test(t.tagName))) return;
+        if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+      });
+      show(cur, true);
+    })();
+  </script>
+  <script src="assets/js/globe.js?v=1215r" defer></script>
+  <script src="assets/js/site.js?v=1215r" defer></script>
+  <script src="assets/js/entry.js?v=1216c" defer></script>
+  <script src="assets/js/stage.js?v=1215r" defer></script>
+</body>
+</html>
