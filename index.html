@@ -29,7 +29,7 @@
       root.dataset.crt = crt === 'off' ? 'off' : 'on';
       var theme = null;
       try { theme = localStorage.getItem('theme'); } catch (e) {}
-      root.dataset.theme = theme === 'day' ? 'day' : 'night';
+      root.dataset.theme = theme === 'night' ? 'night' : 'day';
       // The plain address is the front page: plain text, with a band that leads to the full site (assets/js/entry.js).
       // ?site in the address opens the full site; there the name in the top bar leads back.
       var q = new URLSearchParams(location.search);
