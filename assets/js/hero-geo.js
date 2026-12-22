@@ -11,6 +11,7 @@
      E = 0: the two diagonal lines. Landing a foot exactly there brings the body to rest over it (the capture point).
    Left alone the robot runs through a plan that visits all of this. Pointing at the surface picks the level line
    under the cursor: the robot keeps walking and gets to that energy with its next footsteps.
+   On a touch screen, dragging a finger over the surface does the same.
 
    Everything is drawn as square pixels on one fixed screen grid, like an LED panel. */
 (() => {
@@ -110,6 +111,7 @@
     lines.forEach((s, i) => { ctx.fillStyle = `rgba(${inkRGB}, ${i ? 0.8 : 0.5})`; ctx.fillText(i ? s : s.toUpperCase().split('').join(' '), x, y + i * 16); });
   }
   const pointer = { on: false, x: 0, y: 0 };
+  let held = false, hintA = 1;
 
   // ── The surface: height is the orbital energy, over body positions up to SPAN from the foot (m) and speeds up to TOP (m/s) ──
   const SPAN = 0.16, TOP = 0.8, RATIO = (OMEGA * SPAN / TOP) ** 2, SPIN = 1.35, LEAN = 0.47;
@@ -182,6 +184,7 @@
   function step(dt) {
     const w = OMEGA, unit = (Rh / 1.4) * STRIDE;
     hy.jump = Math.max(0, hy.jump - dt * 2.5); hy.swap = Math.max(0, hy.swap - dt * 3.5);
+    if (held) hintA = Math.max(0, hintA - dt * 2);
     const pk = pointer.on ? cellAt(pointer.x, pointer.y) : -1;
     if (pk >= 0 && sv[pk] >= 0) {                    // the level under the cursor, within what the robot can walk at
       const b = grid.ab[pidx[pk] * 2 + 1], e = Math.max(-0.1, Math.min(0.13, hyE(grid.ab[pidx[pk] * 2] * SPAN, b * TOP)));
@@ -231,6 +234,7 @@
     }
     trail.forEach((p, i) => { const c = pt(p[0], p[1])[0]; if (c >= 0) { ctx.fillStyle = `rgba(${liveRGB}, ${0.1 + 0.8 * (i / trail.length)})`; fillCell(c); } });
     ctx.fillStyle = `rgb(${liveRGB})`; mark(pt(x / SPAN, v / TOP)[0]);
+    if (!reduceMotion) FIG.hint(ctx, ['Drag on the surface', 'to change the walk'], sph[0], sph[1] + RS * 0.95 + (wide ? 46 : 16), inkRGB, hintA, mono);
     if (wide) text(['orbital energy'], sph[0], sph[1] + RS * 0.95 + 30);
   }
   function drawWalk() {
@@ -306,7 +310,10 @@
     place(e); pointer.on = true;
     { const k = cellAt(pointer.x, pointer.y); hero.style.cursor = k >= 0 && sv[k] >= 0 ? 'crosshair' : ''; }
   });
-  hero.addEventListener('pointerleave', () => { pointer.on = false; hero.style.cursor = ''; });
+  hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'touch') return; pointer.on = false; hero.style.cursor = ''; });
+  if (!reduceMotion) FIG.drag(canvas, (x, y) => FIG.nearest(sv, cols, CELL, x, y),
+    (k) => { held = pointer.on = true; pointer.x = (k % cols + 0.5) * CELL; pointer.y = (Math.floor(k / cols) + 0.5) * CELL; },
+    () => { held = pointer.on = false; });
 
   new ResizeObserver(() => { resize(); if (reduceMotion) still(); }).observe(canvas);
   new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; if (visible) start(); }).observe(canvas);

@@ -338,7 +338,7 @@
 
   <div class="crt" aria-hidden="true"></div>
 
-  <script src="assets/js/fig.js?v=1215r"></script>
+  <script src="assets/js/fig.js?v=1222a"></script>
   <script src="assets/data/coast.js?v=1215r" defer></script>
   <script>
     // Landing figure: the arm with its torus, or the humanoid with the orbital energy of its walk.
@@ -346,7 +346,7 @@
     (function () {
       if ('brief' in document.documentElement.dataset) return;
       var q = new URLSearchParams(location.search);
-      function load(file) { var el = document.createElement('script'); el.src = 'assets/js/' + file + '.js?v=1216c'; document.body.appendChild(el); }
+      function load(file) { var el = document.createElement('script'); el.src = 'assets/js/' + file + '.js?v=1222a'; document.body.appendChild(el); }
       var figs = [['arm', 'hero-link'], ['humanoid', 'hero-geo']], cur = q.get('robot') === 'humanoid' ? 1 : 0;
       var hero = document.querySelector('.hero'), sw = document.createElement('div'), names = [];
       sw.className = 'fig-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Robot shown in the figure');

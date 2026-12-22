@@ -6,6 +6,7 @@
    lines in (θ1, θ2) are geodesics of the flat torus, so the arm's steady drift
    winds around it.
    Point at the torus to choose a pose: the arm goes there by the shortest path.
+   On a touch screen, drag a finger along the torus and the arm follows it.
    Both are drawn as square pixels on one fixed screen grid, like an LED panel. */
 (() => {
   const canvas = document.getElementById('field');
@@ -253,14 +254,16 @@
   }
 
   // ── State: the pose (θ1, θ2), its history, and the pointer's choice. ──
-  let th1 = 0.6, th2 = -0.9, target = null, trail = [], tips = [];
+  let th1 = 0.6, th2 = -0.9, target = null, held = false, hintA = 1, letGo = 0, trail = [], tips = [];
   const RATE = 0.3, SLOPE = 1.618;   // the idle drift is a straight line of irrational slope: it never closes up
   const wrap = (d) => d - TAU * Math.round(d / TAU);
   function step(dt) {
     if (mode === 'humanoid') { stepGait(dt); return; }
+    if (held) hintA = Math.max(0, hintA - dt * 2);
+    else if (letGo > 0 && (letGo -= dt) <= 0) target = null;      // a moment after the finger lifts, back to the drift
     if (target) {
       const du = wrap(target[0] - th1), dv = wrap(target[1] - th2), dist = Math.hypot(du, dv);
-      if (dist > 1e-3) { const s = Math.min(dist, 2.6 * dt + dist * 3 * dt); th1 += (du / dist) * s; th2 += (dv / dist) * s; }
+      if (dist > 1e-3) { const s = Math.min(dist, 2.6 * dt + dist * (held ? 12 : 3) * dt); th1 += (du / dist) * s; th2 += (dv / dist) * s; }
     } else { th1 += RATE * dt; th2 += RATE * SLOPE * dt; }
     if (FIG.learn) {                    // the torus is seen only where the pose has been: nearby cells gain samples and keep them
       const R2 = 0.8;
@@ -375,6 +378,7 @@
     const mk = onTorus(th1, th2, 1);
     FIG.mark(ctx, mk, cols, CELL);
     for (const p of marks) { const k = cellOf(p); FIG.mark(ctx, k, cols, CELL); }
+    if (!reduceMotion) FIG.hint(ctx, ['Drag on the torus', 'to move the arm'], tor.x, tor.y * SY + tor.R + tor.r + (labels.length ? 38 : 16), inkRGB, hintA, mono);
     // Labels and the pose readout.
     ctx.font = `11px ${mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     const deg = (a) => String(Math.round((((a % TAU) + TAU) % TAU) * 180 / Math.PI)).padStart(3, '0');
@@ -405,11 +409,10 @@
     target = cx >= 0 && cy >= 0 && cx < cols && cy < rows && tv[k] >= 0 ? [tu[k], tw[k]] : null;
     hero.style.cursor = target ? 'crosshair' : '';
   });
-  hero.addEventListener('pointerleave', () => { target = null; hero.style.cursor = ''; });
-  hero.addEventListener('click', (e) => {   // on touch screens a tap on the torus sends the arm there for a moment
-    const r = canvas.getBoundingClientRect(), cx = Math.floor((e.clientX - r.left) / CELL), cy = Math.floor((e.clientY - r.top) / CELL), k = cy * cols + cx;
-    if (cx >= 0 && cy >= 0 && cx < cols && cy < rows && tv[k] >= 0) { target = [tu[k], tw[k]]; setTimeout(() => { target = null; }, 2500); }
-  });
+  hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'touch') return; target = null; hero.style.cursor = ''; });
+  if (!reduceMotion) FIG.drag(canvas, (x, y) => FIG.nearest(tv, cols, CELL, x, y),
+    (k) => { held = true; letGo = 0; target = [tu[k], tw[k]]; },
+    () => { held = false; letGo = 1.5; });
 
   new ResizeObserver(() => { resize(); if (reduceMotion) { trail = []; still(); } }).observe(canvas);
   new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; if (visible) start(); }).observe(canvas);
